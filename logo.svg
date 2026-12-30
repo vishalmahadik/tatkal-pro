@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1254 1254" role="img" aria-labelledby="title">
+  <title id="title">Tatkal Pro</title>
+  <rect width="1254" height="1254" rx="276" fill="#104EEB"/>
+  <g transform="translate(627 627) scale(.921 .99) translate(-627 -635)">
+    <path fill="#fff" fill-rule="evenodd" d="M152 593 578 412Q711 356 811 356C929 356 999 430 1094 546Q1164 632 1164 687C1164 738 1125 761 1047 765Q837 775 684 791L729 751C457 719 228 689 38 715C154 668 408 638 677 607Q712 605 694 561Q672 502 627 514L60 666Q160 613 524 495Z M700 491C669 461 696 432 738 420C796 404 894 401 947 419C982 431 1068 531 1101 589Q1129 634 1041 635C898 639 819 590 700 491Z"/>
+    <path fill="#FFB519" d="M65 873 611 753 669 760 595 831 1216 765 424 922 523 814Z"/>
+  </g>
+</svg>
