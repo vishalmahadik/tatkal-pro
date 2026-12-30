@@ -27,17 +27,18 @@
         <p class="meta">Extension Version: 1.1.0 &bull; Last Updated: December 30, 2026</p>
 
         <p>
-          Tatkal Pro is a local-only, privacy-first Chrome extension that helps users store journey profiles,
+          Tatkal Pro is a local-first Chrome extension that helps users store journey profiles,
           track Indian Standard Time (IST) Tatkal booking opening windows, and assist with filling booking
-          forms on supported IRCTC web pages (<code>irctc.co.in</code>).
+          forms on supported IRCTC legacy (<code>/nget/</code>) and beta (<code>/eticket/</code>) web pages
+          (<code>irctc.co.in</code>).
         </p>
         <p>
-          This policy explains what data the extension handles, how it is stored, and what it never collects
-          or transmits.
+          This policy explains what data the extension handles, how it is stored, when it may be entered
+          into IRCTC's website, and what it never collects or transmits to developer-controlled servers.
         </p>
 
         <h2>1. What Data the Extension Handles</h2>
-        <p>All data you enter is used solely to provide the extension's features on your own device:</p>
+        <p>All data you enter is used solely to provide the extension's disclosed functionality:</p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -45,66 +46,154 @@
                 <th>Data Type</th>
                 <th>Purpose</th>
                 <th>Stored Locally?</th>
-                <th>Sent Off-Device?</th>
+                <th>Sent to Developer Servers?</th>
+                <th>Provided to IRCTC / External Services</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Journey &amp; booking profiles</strong> (origin, destination, date, class, quota, train preference, optional boarding station, preferences, optional GST details)</td>
+                <td><strong>Journey &amp; booking profiles</strong> (origin, destination, date, class, quota, train preference, backup trains, optional boarding station, coach/preferences, optional GST details)</td>
                 <td>Reuse saved journey details and fill supported booking forms on request</td>
                 <td>Yes (encrypted)</td>
                 <td>No</td>
+                <td>Entered into IRCTC forms when autofill runs; transmitted to IRCTC when forms are submitted manually or via configured automatic actions.</td>
               </tr>
               <tr>
                 <td><strong>Passenger details</strong> (name, age or date of birth, gender, nationality, berth/food preferences, optional ID type/number, passenger groups)</td>
                 <td>Populate passenger forms and calculate age from date of birth</td>
                 <td>Yes (encrypted)</td>
                 <td>No</td>
+                <td>Entered into IRCTC passenger forms when autofill runs; transmitted to IRCTC upon form submission.</td>
               </tr>
               <tr>
                 <td><strong>Contact details</strong> (optional mobile number and email saved in a profile)</td>
                 <td>Fill contact fields when present in your profile</td>
                 <td>Yes (encrypted)</td>
                 <td>No</td>
+                <td>Entered into legacy IRCTC contact fields when autofill runs (preserved untouched on Beta unless manually edited); transmitted to IRCTC upon submission.</td>
               </tr>
               <tr>
                 <td><strong>Optional IRCTC login credentials</strong> (username and password, only if explicitly enabled in Settings)</td>
                 <td>Fill the username and password fields when you trigger assistance on a login screen</td>
                 <td>Yes (encrypted)</td>
                 <td>No</td>
+                <td>Entered into IRCTC's login form when triggered; transmitted to IRCTC upon manual Sign In or optional Auto Sign In (legacy only).</td>
               </tr>
               <tr>
                 <td><strong>App settings &amp; reminders</strong> (theme, popup/sidebar mode, alert lead times, auto-lock timer, optional autofill toggles, IST clock offset)</td>
                 <td>Customize UI appearance, countdown alerts, and assistant behavior</td>
                 <td>Yes</td>
                 <td>No</td>
+                <td>Not transmitted to IRCTC or external services.</td>
               </tr>
               <tr>
                 <td><strong>Active execution state &amp; redacted activity logs</strong> (current page stage, step progress, field counts, error codes, duplicate-submission guards)</td>
                 <td>Support Pause/Resume/Stop, recovery across page changes, and troubleshooting</td>
                 <td>Yes (session memory only)</td>
                 <td>No</td>
+                <td>Not transmitted to IRCTC or external services.</td>
               </tr>
             </tbody>
           </table>
         </div>
         <div class="callout">
-          <strong>Note on Website Interaction:</strong> When you actively run autofill on
-          <code>irctc.co.in</code>, the extension enters your saved profile values directly into the IRCTC
-          web page inside your browser tab. From that point, any data you submit to IRCTC or a payment
-          provider is governed by that website's own privacy policy.
+          Tatkal Pro does not transmit personal information to developer-controlled servers.
+          When autofill is initiated, relevant information is entered into IRCTC's website. Manual or
+          configured automatic form submissions may transmit that information to IRCTC for authentication
+          and booking purposes.
         </div>
 
         <h2>2. How Data Is Stored &amp; Protected</h2>
         <ul>
-          <li><strong>100% Local Storage:</strong> Data is stored exclusively inside your browser using <code>chrome.storage.local</code> and <code>chrome.storage.session</code>. Tatkal Pro does <strong>not</strong> use <code>chrome.storage.sync</code>.</li>
-          <li><strong>Zero Servers / Zero Telemetry:</strong> Tatkal Pro has no backend servers, makes no external network requests (<code>fetch</code>/<code>XMLHttpRequest</code>), uses no cookies, and includes no analytics, advertising, or crash-tracking SDKs.</li>
-          <li><strong>Encryption at Rest:</strong> Booking profiles, the passenger library, passenger groups, and optional saved login credentials are encrypted locally using <strong>AES-GCM-256</strong>. You may optionally enable a <strong>Master Passphrase</strong> (derived via <strong>PBKDF2-SHA256</strong>, 210,000 iterations) with configurable automatic vault locking. When locked, decrypted data is cleared from active UI memory and any active session stops immediately.</li>
-          <li><strong>Portable Encrypted Backups:</strong> Exported backups encrypt profiles, passenger library, and groups with your chosen export passphrase. <strong>Optional IRCTC login credentials are never included in backups.</strong></li>
-          <li><strong>Redacted Diagnostics:</strong> Activity logs and readiness summaries record status codes, step names, and counts without printing passwords, phone numbers, emails, or passenger details.</li>
+          <li><strong>Local Browser Storage:</strong> Data is stored exclusively inside your browser using <code>chrome.storage.local</code> and <code>chrome.storage.session</code>. Tatkal Pro does <strong>not</strong> use <code>chrome.storage.sync</code>.</li>
+          <li><strong>No Developer Servers / No Telemetry:</strong> Tatkal Pro operates no backend servers, contains no <code>fetch()</code>, <code>XMLHttpRequest</code>, <code>sendBeacon()</code>, or <code>WebSocket</code> calls, uses no cookies, and includes no analytics, advertising, or crash-tracking SDKs.</li>
+          <li><strong>Encryption at Rest:</strong> Booking profiles, the passenger library, passenger groups, and optional saved IRCTC login credentials are encrypted locally using <strong>AES-GCM-256</strong>. You may optionally enable a <strong>Master Passphrase</strong> (derived via <strong>PBKDF2-SHA256</strong>, 210,000 iterations) with configurable automatic vault locking (default: 15 minutes). When locked, decrypted data is cleared from active UI memory and any active session stops immediately.</li>
+          <li><strong>Portable Encrypted Backups:</strong> Exported backups encrypt profiles, passenger library, and groups with your chosen export passphrase. <strong>Optional IRCTC login credentials are excluded from backups.</strong></li>
+          <li><strong>Redacted Diagnostics:</strong> Activity logs and readiness summaries record status codes, step names, and counts without recording passwords, phone numbers, emails, or passenger details.</li>
         </ul>
 
-        <h2>3. Data Never Collected, Stored, or Bypassed</h2>
+        <h2>3. Automation &amp; User-Control Disclosures</h2>
+        <p>All autofill sessions start only when you click <strong>Start Autofill</strong> (or press the configured shortcut):</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature / Action</th>
+                <th>Default</th>
+                <th>Behavior</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Journey search</strong> (From, To, Date, Quota, plus Class on legacy)</td>
+                <td>User-triggered</td>
+                <td>Populates and verifies journey search controls using your active profile. On Beta (<code>/eticket/</code>), travel class is retained for Train List.</td>
+              </tr>
+              <tr>
+                <td><strong>Search Trains submission</strong></td>
+                <td><strong>ON</strong> (configurable)</td>
+                <td>Clicks <strong>Search Trains</strong> once required search fields are verified.</td>
+              </tr>
+              <tr>
+                <td><strong>Train &amp; availability selection</strong></td>
+                <td>User-triggered</td>
+                <td>Locates your preferred train, checks/expands availability, matches class/date (respecting <strong>Confirm Berths Only</strong>), and clicks <strong>Book Now</strong> / <strong>BOOK</strong> when enabled.</td>
+              </tr>
+              <tr>
+                <td><strong>Optional login autofill</strong></td>
+                <td><strong>OFF</strong> (configurable)</td>
+                <td>Fills saved encrypted username and password into the login form when enabled.</td>
+              </tr>
+              <tr>
+                <td><strong>Auto Sign In</strong></td>
+                <td><strong>OFF</strong> (configurable)</td>
+                <td>On legacy (<code>/nget/</code>) standard login only, clicks Sign In once after credential fill when no CAPTCHA or OTP is visible. On Beta (<code>/eticket/</code>), Sign In stays manual.</td>
+              </tr>
+              <tr>
+                <td><strong>Passenger form completion</strong></td>
+                <td>User-triggered</td>
+                <td>Enters profile passengers into legacy inline rows or Beta modal dialogs, calculating age from DOB when provided, and prevents duplicates on Resume.</td>
+              </tr>
+              <tr>
+                <td><strong>Boarding station selection</strong></td>
+                <td><strong>OFF</strong> per profile</td>
+                <td>Leaves the default boarding station untouched when OFF; updates and verifies your preferred boarding station when ON.</td>
+              </tr>
+              <tr>
+                <td><strong>Booking preferences</strong></td>
+                <td>User-triggered</td>
+                <td>Applies profile preferences (Auto Upgradation, Confirmed Berths Only, Coach, Payment Mode, optional GST) where supported.</td>
+              </tr>
+              <tr>
+                <td><strong>Fare calculation (Beta)</strong></td>
+                <td>User-triggered</td>
+                <td>Clicks <strong>Calculate Fare</strong> on Beta passenger details once passengers are added and waits for loading to clear.</td>
+              </tr>
+              <tr>
+                <td><strong>Review Journey continuation</strong></td>
+                <td>Automatic when clean</td>
+                <td>Verifies journey/passenger details against your profile and clicks <strong>Continue</strong> / <strong>Continue To Payment</strong> only when no CAPTCHA, OTP, Aadhaar gate, or discrepancy is detected.</td>
+              </tr>
+              <tr>
+                <td><strong>Payment provider selection</strong></td>
+                <td>User-triggered</td>
+                <td>Selects your configured payment option/provider (e.g., BHIM/UPI &rarr; Paytm) and verifies its selected state.</td>
+              </tr>
+              <tr>
+                <td><strong>Auto-click Pay &amp; Book</strong></td>
+                <td><strong>OFF</strong> (Home checkbox)</td>
+                <td>Must be ticked before starting. When ON and provider selection is verified, clicks <strong>Pay &amp; Book</strong> once to open the payment gateway. When OFF, stops for a manual click.</td>
+              </tr>
+              <tr>
+                <td><strong>CAPTCHA, OTP, Aadhaar/e-KYC, accessibility checkbox &amp; payment authorization</strong></td>
+                <td><strong>Always Manual</strong></td>
+                <td>Never read, stored, solved, bypassed, or automated. The extension pauses immediately when encountered.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>4. Data Never Collected, Stored, or Bypassed</h2>
         <p>Tatkal Pro <strong>never</strong> reads, captures, stores, solves, or bypasses:</p>
         <ul>
           <li>CAPTCHA images or answers</li>
@@ -113,21 +202,18 @@
           <li>The visually impaired OTP-instead-of-CAPTCHA checkbox selection</li>
           <li>Bank credentials, card numbers, CVV codes, UPI PINs, QR code contents, or payment gateway transaction data</li>
         </ul>
-        <p><strong>Optional User-Controlled Actions:</strong></p>
+
+        <h2>5. Third-Party Services &amp; Data Sharing</h2>
         <ul>
-          <li><strong>Search Trains click:</strong> Enabled by default after journey search fields are verified. Can be disabled in Settings.</li>
-          <li><strong>Auto Sign In:</strong> Disabled by default. Only applies to standard legacy login when no CAPTCHA or OTP challenge is visible.</li>
-          <li><strong>Auto-click Pay &amp; Book:</strong> Disabled by default. Must be explicitly ticked before running autofill; once clicked (at most once per run), the extension stops and never interacts with the external payment gateway, UPI PIN entry, or QR screen.</li>
-          <li><strong>Review Journey continuation:</strong> When no CAPTCHA, OTP, Aadhaar gate, or booking discrepancy is detected, the extension may click Continue on the Review page.</li>
+          <li><strong>Local encrypted storage:</strong> Profiles, passengers, groups, settings, and optional login credentials are stored exclusively inside your Chrome browser using <code>chrome.storage.local</code> and <code>chrome.storage.session</code>.</li>
+          <li><strong>Developer-controlled servers:</strong> Tatkal Pro operates <strong>no</strong> developer servers, cloud databases, analytics, advertising, or telemetry services.</li>
+          <li><strong>IRCTC website interactions:</strong> When you initiate autofill on <code>irctc.co.in</code>, relevant profile fields (and optional login credentials, if enabled) are populated inside the IRCTC web page. Submitting those forms manually or through enabled automatic actions transmits that data directly to IRCTC under IRCTC's own privacy policy and terms.</li>
+          <li><strong>Payment provider interactions:</strong> If you proceed to payment, the selected payment method/gateway opens in your browser. Tatkal Pro does not interact with external payment gateway pages, QR codes, bank logins, or UPI PIN screens; any payment data entered there is processed solely by your chosen payment provider.</li>
+          <li><strong>User-initiated encrypted backup exports:</strong> Exporting a backup saves a passphrase-encrypted file to your chosen location (excluding optional IRCTC login credentials). You control where that file is stored or shared.</li>
+          <li><strong>No data sales:</strong> Tatkal Pro does <strong>not</strong> sell, rent, trade, or share user data with third parties for advertising, analytics, or marketing.</li>
         </ul>
 
-        <h2>4. Third-Party Services &amp; Data Sharing</h2>
-        <ul>
-          <li><strong>Third-Party Services:</strong> Tatkal Pro does <strong>not</strong> integrate with any third-party analytics, cloud storage, or remote API services.</li>
-          <li><strong>Data Sharing:</strong> Tatkal Pro does <strong>not</strong> sell, rent, trade, or share user data with any third party.</li>
-        </ul>
-
-        <h2>5. Chrome Permissions Justification</h2>
+        <h2>6. Chrome Permissions Justification</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -139,11 +225,11 @@
             <tbody>
               <tr>
                 <td><code>sidePanel</code></td>
-                <td>Displays the Tatkal Pro side panel alongside your browser tab when using Sidebar view mode.</td>
+                <td>Displays the Tatkal Pro interface inside Chrome's Side Panel when the user switches to Sidebar mode or clicks the Open Sidebar button.</td>
               </tr>
               <tr>
                 <td><code>storage</code></td>
-                <td>Stores encrypted profiles, passenger library, settings, scheduled alert metadata, and temporary session state locally.</td>
+                <td>Stores encrypted journey profiles, passenger details, passenger groups, optional saved IRCTC login credentials, user preferences, scheduled reminders and temporary session progress locally on the user's device.</td>
               </tr>
               <tr>
                 <td><code>alarms</code></td>
@@ -151,7 +237,7 @@
               </tr>
               <tr>
                 <td><code>notifications</code></td>
-                <td>Shows desktop countdown reminders and alerts when manual verification or user action is required.</td>
+                <td>Shows desktop countdown reminders and alerts when a manual verification step (such as CAPTCHA, OTP, or payment) requires attention.</td>
               </tr>
               <tr>
                 <td><code>tabs</code></td>
@@ -163,37 +249,63 @@
               </tr>
               <tr>
                 <td><code>host_permissions</code> (<code>irctc.co.in</code>)</td>
-                <td>Limits page interaction strictly to official IRCTC legacy (<code>/nget/</code>) and Beta (<code>/eticket/</code>) pages.</td>
+                <td>Provides access to the specified IRCTC domains to detect supported booking pages, populate forms, perform configured booking actions and monitor booking progress across the legacy and beta interfaces.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h2>6. Data Retention, Access &amp; Deletion</h2>
+        <h2>7. Data Retention, Access &amp; Deletion</h2>
         <ul>
           <li>Your data remains on your device only until you edit, delete, or uninstall the extension.</li>
-          <li><strong>Export / Backup:</strong> Export an encrypted backup anytime from <strong>Settings &rarr; Backup and Restore</strong>.</li>
+          <li><strong>Export / Backup:</strong> Export a passphrase-encrypted backup anytime from <strong>Settings &rarr; Backup and Restore</strong> (optional IRCTC login credentials are excluded).</li>
           <li><strong>Clear Logs:</strong> Activity logs can be cleared directly from <strong>Home</strong>.</li>
           <li><strong>Delete All Data:</strong> Permanently erase all locally stored profiles, passengers, credentials, and settings from <strong>Settings</strong>, or remove the extension from Chrome.</li>
         </ul>
 
-        <h2>7. Children's Privacy</h2>
+        <h2>8. Children's Privacy</h2>
         <p>
-          Tatkal Pro is a general-purpose browser utility and does not knowingly collect personal information
-          from children on any server, since no data is collected or transmitted off-device.
+          Tatkal Pro is intended for general use. Users may enter passenger information relating to minors
+          when preparing family journeys.
+        </p>
+        <p>
+          Such information is stored locally and may be submitted to IRCTC as part of the booking process.
+          Tatkal Pro does not operate servers that collect children's personal data.
         </p>
 
-        <h2>8. Changes to This Policy</h2>
+        <h2>9. Changes to This Policy</h2>
         <p>
           If the extension's data practices or permissions change in a future release, this Privacy Policy
           will be updated with a new <strong>Last Updated</strong> date and reflected in the Chrome Web
           Store listing and release notes.
         </p>
 
-        <h2>9. Contact</h2>
+        <h2>10. Chrome Web Store User Data Policy</h2>
+        <p>
+          Tatkal Pro's handling of user data complies with the Chrome Web Store User Data Policy, including
+          its Limited Use requirements.
+        </p>
+        <p>
+          User data is used exclusively to provide the extension's disclosed functionality.
+        </p>
+        <p>
+          Tatkal Pro does not sell user data, use personal information for advertising, or use user data to
+          determine creditworthiness or for lending purposes.
+        </p>
+        <p>
+          Reference:
+          <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use" target="_blank" rel="noopener noreferrer">
+            Chrome Web Store Limited Use Policy
+          </a>
+        </p>
+
+        <h2>11. Contact</h2>
         <ul>
           <li><strong>Developer / Publisher:</strong> Tatkal Pro Team</li>
           <li><strong>Email:</strong> <a href="mailto:tatkalpro.help@gmail.com">tatkalpro.help@gmail.com</a></li>
+          <li><strong>Homepage:</strong> <a href="https://vishalmahadik.github.io/tatkal-pro/">https://vishalmahadik.github.io/tatkal-pro/</a></li>
+          <li><strong>Privacy Policy:</strong> <a href="https://vishalmahadik.github.io/tatkal-pro/privacy.html">https://vishalmahadik.github.io/tatkal-pro/privacy.html</a></li>
+          <li><strong>Terms &amp; Conditions:</strong> <a href="https://vishalmahadik.github.io/tatkal-pro/terms.html">https://vishalmahadik.github.io/tatkal-pro/terms.html</a></li>
         </ul>
       </article>
     </main>

@@ -34,79 +34,127 @@
         </p>
 
         <h2>1. Description of Service</h2>
+        <p>
+          Tatkal Pro is an independent, local-first Chrome extension designed to help users prepare for and
+          assist with train booking workflows on supported IRCTC legacy (<code>/nget/</code>) and beta
+          (<code>/eticket/</code>) websites. Features include:
+        </p>
         <ul>
-          <li>Locally encrypted storage for journey profiles, passengers, and passenger groups.</li>
-          <li>IST (Indian Standard Time) countdown timers and optional desktop reminders for Tatkal booking opening windows.</li>
-          <li>User-triggered form-filling assistance and progress tracking on supported IRCTC web pages (<code>/nget/</code> and <code>/eticket/</code>).</li>
+          <li>Locally encrypted storage for journey profiles, passenger libraries, passenger groups, booking preferences, optional GST billing details, and optional IRCTC login credentials.</li>
+          <li>Offline Indian Railways station search by name, code, or alternate spelling for origin, destination, and boarding stations.</li>
+          <li>Live IST (Indian Standard Time) countdown timers and optional desktop reminders for AC and non-AC Tatkal booking windows.</li>
+          <li>Dual view mode (compact toolbar popup and docked Chrome Side Panel) with synchronized state and keyboard shortcuts.</li>
+          <li>User-triggered form-filling assistance covering journey search, optional Search Trains click, train and availability selection, optional login credential autofill (with optional legacy-only Auto Sign In), passenger form entry, optional boarding station override, booking preferences, fare calculation on Beta, review verification and continuation when no verification gate or discrepancy exists, payment provider selection, and optional one-time Pay &amp; Book click when explicitly enabled.</li>
+          <li>Pause, Resume, Stop controls, manual-edit protection, and redacted session activity logs.</li>
+          <li>Optional passphrase-encrypted backup export and restore (excluding optional saved IRCTC login credentials).</li>
         </ul>
 
-        <h2>2. No Affiliation &amp; Trademark Notice</h2>
-        <p>Tatkal Pro is an <strong>independent utility</strong> and is <strong>not</strong> affiliated with, endorsed by, sponsored by, or officially connected to:</p>
+        <h2>2. Independent Developer &amp; Non-Affiliation Notice</h2>
+        <p>Tatkal Pro is developed and published independently by <strong>Tatkal Pro Team</strong>. It is <strong>not</strong> affiliated with, authorized by, endorsed by, sponsored by, or officially connected to:</p>
         <ul>
           <li>Indian Railway Catering and Tourism Corporation Limited (IRCTC)</li>
           <li>Indian Railways or the Ministry of Railways, Government of India</li>
-          <li>Paytm, PhonePe, Razorpay, PayU, Amazon Pay, or any bank/payment gateway</li>
+          <li>Paytm, PhonePe, Razorpay, PayU, Amazon Pay, or any bank or payment gateway</li>
         </ul>
         <p>All third-party product names, logos, and trademarks belong to their respective owners and are referenced solely to describe compatibility.</p>
 
-        <h2>3. User Responsibility &amp; Compliance with Third-Party Terms</h2>
-        <ul>
-          <li>You are solely responsible for ensuring your use of the Extension complies with all applicable laws, regulations, and the terms of service of IRCTC and any payment provider you use.</li>
-          <li><strong>Verify all booking information</strong> — including origin, destination, boarding station, travel date, train number, class, quota, passenger names/ages/genders, preferences, and total fare — before submitting any reservation or payment.</li>
-          <li>You are solely responsible for all bookings, cancellations, fees, refunds, or account actions performed from your browser session.</li>
-        </ul>
+        <h2>3. Third-Party Terms &amp; Applicable Restrictions</h2>
+        <p>
+          Use of the Extension is subject to the terms of service, acceptable-use policies, and rules of
+          IRCTC, payment providers, and any applicable Indian or local laws. You acknowledge that IRCTC and
+          third-party websites may restrict certain forms of automated access or interaction. You are solely
+          responsible for determining whether your use of the Extension complies with all applicable
+          third-party terms and legal requirements.
+        </p>
         <p>Do not use the Extension for unlawful, abusive, or commercial reselling/touting activities.</p>
 
-        <h2>4. Security, Verification &amp; Payment Boundaries</h2>
+        <h2>4. User Responsibilities</h2>
         <ul>
-          <li>You remain fully responsible for completing authentication challenges, including <strong>CAPTCHA</strong>, <strong>OTP</strong>, <strong>Aadhaar / UIDAI / e-KYC verification</strong>, and any accessibility-option choices.</li>
-          <li>Any optional automation toggles (such as <strong>Search Trains</strong>, <strong>Auto Sign In</strong>, or <strong>Auto-click Pay &amp; Book</strong>) are convenience options enabled and triggered at your own risk.</li>
-          <li>You remain solely responsible for reviewing and authorizing all payments, scanning QR codes, entering UPI PINs, and confirming transaction status directly with your bank or payment gateway.</li>
+          <li>Review and verify all booking details — including origin, destination, boarding station, travel date, train number, class, quota, passenger names/ages/genders, preferences, and total fare — before completing any reservation or payment.</li>
+          <li>You are solely responsible for all bookings, cancellations, fees, refunds, or account actions executed from your browser session.</li>
+          <li>You choose which optional automation settings (such as <strong>Search Trains</strong>, <strong>Auto Sign In</strong>, or <strong>Auto-click Pay &amp; Book</strong>) to enable or disable.</li>
         </ul>
 
-        <h2>5. Local Data, Encryption &amp; Master Passphrase</h2>
-        <ul>
-          <li>All data is stored locally in your browser; the developer has no access to your profiles, passengers, credentials, or backups.</li>
-          <li>If you enable a <strong>Master Passphrase</strong>, <strong>there is no password recovery mechanism</strong>. Forgotten passphrases or backup export passphrases cannot be recovered.</li>
-          <li>You are responsible for securing your computer, browser profile, and any exported backup files.</li>
-        </ul>
-
-        <h2>6. No Warranty ("AS IS")</h2>
+        <h2>5. Authentication &amp; Verification Boundaries</h2>
         <p>
-          The Extension is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis
-          without warranties of any kind, express or implied. Without limitation, the developer does
-          <strong>not</strong> guarantee ticket confirmation, peak-hour availability, uninterrupted
-          compatibility after third-party website or browser updates, or exact device clock accuracy.
+          Tatkal Pro does <strong>not</strong> read, solve, store, or bypass <strong>CAPTCHA</strong>,
+          <strong>OTP</strong>, <strong>Aadhaar / UIDAI / e-KYC verification</strong>, or the visually
+          impaired OTP-instead-of-CAPTCHA checkbox. You remain fully responsible for completing all
+          authentication and verification challenges directly on IRCTC.
         </p>
 
-        <h2>7. Limitation of Liability</h2>
+        <h2>6. Payment Responsibilities</h2>
+        <ul>
+          <li>You remain solely responsible for reviewing the payable amount, authorizing payments, scanning QR codes, entering UPI PINs, and confirming transaction status directly with your bank or payment gateway.</li>
+          <li>If you explicitly enable <strong>Auto-click Pay &amp; Book</strong>, the Extension clicks <strong>Pay &amp; Book</strong> at most once per run after confirming the selected provider and never interacts with external payment gateway pages.</li>
+          <li>Never retry an uncertain or pending payment without verifying whether the initial transaction succeeded.</li>
+        </ul>
+
+        <h2>7. Local Data Storage &amp; Encryption</h2>
+        <ul>
+          <li>All user-entered data is stored locally inside your browser (<code>chrome.storage.local</code> and <code>chrome.storage.session</code>) using <strong>AES-GCM-256</strong> encryption for profiles, passenger records, groups, and optional saved login credentials.</li>
+          <li>Tatkal Pro does not operate developer-controlled servers or sync your data via <code>chrome.storage.sync</code>.</li>
+          <li>When autofill runs, relevant details are entered directly into IRCTC's web pages and transmitted to IRCTC upon manual or configured automatic form submission.</li>
+        </ul>
+
+        <h2>8. Backup &amp; Passphrase Recovery Limitations</h2>
+        <ul>
+          <li>Optional <strong>Master Passphrase</strong> protection uses <strong>PBKDF2-SHA256</strong> (210,000 iterations) to derive your encryption key locally.</li>
+          <li><strong>There is no password or passphrase recovery mechanism.</strong> If you forget your Master Passphrase or backup export passphrase, your encrypted data cannot be recovered by the developer.</li>
+          <li>Optional saved IRCTC login credentials are excluded from exported backups.</li>
+          <li>You are responsible for securing your device, browser profile, and exported backup files.</li>
+        </ul>
+
+        <h2>9. No Guarantee of Ticket or Berth Availability</h2>
         <p>
-          To the maximum extent permitted by applicable law, the developer shall not be liable for any
+          Tatkal Pro makes <strong>no</strong> guarantee that any train ticket, seat, berth preference, or
+          quota will be successfully booked or confirmed, nor that the Extension will operate without
+          interruption during peak booking windows or third-party outages.
+        </p>
+
+        <h2>10. Warranty Disclaimer</h2>
+        <p>
+          The Extension is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis,
+          without warranties of any kind, whether express or implied, including implied warranties of
+          merchantability, fitness for a particular purpose, accuracy, reliability, or non-infringement.
+          Without limitation, the developer does not warrant uninterrupted compatibility after updates to
+          IRCTC, Chrome, or payment providers, or exact device clock accuracy.
+        </p>
+
+        <h2>11. Limitation of Liability</h2>
+        <p>
+          To the maximum extent permitted by applicable law, Tatkal Pro Team shall not be liable for any
           direct, indirect, incidental, special, consequential, or punitive damages — including missed
-          bookings, failed or duplicate payments, booking errors, incorrect boarding stations, account
-          restrictions, data loss, or inability to access encrypted backups — arising out of or related
-          to your use of or inability to use the Extension.
+          bookings, failed or duplicate payments, incorrect boarding stations or booking details, account
+          suspensions or restrictions, data loss, or inability to recover encrypted backups — arising from
+          or relating to your use of or inability to use the Extension.
         </p>
 
-        <h2>8. Intellectual Property</h2>
+        <h2>12. Intellectual Property</h2>
         <p>
-          All original source code, interface designs, and documentation created for Tatkal Pro remain the
-          property of the developer, subject to any applicable open-source licenses for bundled third-party
-          packages. You may not redistribute, resell, or misrepresent the Extension as an official IRCTC product.
+          All original source code, interface designs, logo assets, and documentation created for Tatkal Pro
+          remain the property of Tatkal Pro Team, subject to applicable open-source licenses for bundled
+          third-party packages. You may not redistribute, resell, or misrepresent the Extension as an
+          official IRCTC product.
         </p>
 
-        <h2>9. Updates &amp; Termination</h2>
+        <h2>13. Updates &amp; Termination</h2>
         <ul>
-          <li>The developer may modify, suspend, or discontinue the Extension (or any feature) at any time without prior notice.</li>
-          <li>Updates to these Terms will be published with an updated <strong>Last Updated</strong> date. Continued use constitutes acceptance.</li>
+          <li>Tatkal Pro Team may modify, suspend, or discontinue the Extension (or any feature) at any time without prior notice.</li>
+          <li>Updates to these Terms will be published with an updated <strong>Last Updated</strong> date. Continued use after updates constitutes acceptance of the revised Terms.</li>
           <li>You may stop using the Extension at any time by uninstalling it from Chrome.</li>
         </ul>
 
-        <h2>10. Governing Law &amp; Contact</h2>
+        <h2>14. Governing Law</h2>
         <p>These Terms are governed by the laws of India, without regard to conflict-of-law principles.</p>
+
+        <h2>15. Contact Information</h2>
         <ul>
           <li><strong>Developer / Publisher:</strong> Tatkal Pro Team</li>
           <li><strong>Email:</strong> <a href="mailto:tatkalpro.help@gmail.com">tatkalpro.help@gmail.com</a></li>
+          <li><strong>Homepage:</strong> <a href="https://vishalmahadik.github.io/tatkal-pro/">https://vishalmahadik.github.io/tatkal-pro/</a></li>
+          <li><strong>Privacy Policy:</strong> <a href="https://vishalmahadik.github.io/tatkal-pro/privacy.html">https://vishalmahadik.github.io/tatkal-pro/privacy.html</a></li>
+          <li><strong>Terms &amp; Conditions:</strong> <a href="https://vishalmahadik.github.io/tatkal-pro/terms.html">https://vishalmahadik.github.io/tatkal-pro/terms.html</a></li>
         </ul>
       </article>
     </main>
