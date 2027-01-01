@@ -271,4 +271,20 @@
     );
     reveals.forEach((el) => observer.observe(el));
   }
+  // 7. Copy Support Email button
+  const copyEmailBtn = document.getElementById('copy-support-email');
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', async () => {
+      const email = copyEmailBtn.getAttribute('data-email') || 'tatkalpro.help@gmail.com';
+      try {
+        await navigator.clipboard.writeText(email);
+        copyEmailBtn.textContent = 'Copied! ' + email;
+        window.setTimeout(() => {
+          copyEmailBtn.textContent = email + ' • Copy';
+        }, 2000);
+      } catch {
+        window.location.href = 'mailto:' + email;
+      }
+    });
+  }
 })();
