@@ -3,62 +3,401 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tatkal Pro — Legal &amp; Privacy</title>
+    <title>Tatkal Pro — Fast, Encrypted IRCTC Booking Assistant for Chrome</title>
+    <meta
+      name="description"
+      content="Save encrypted journey profiles, track IST Tatkal countdowns, and assist with booking forms on the Old (/nget/) and New Beta (/eticket/) IRCTC websites."
+    />
+    <link rel="icon" type="image/svg+xml" href="logo.svg" />
     <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
   </head>
-  <body>
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="index.html">
-          <img src="logo.svg" alt="Tatkal Pro" />
+  <body class="landing-page">
+    <header class="site-header sticky-header">
+      <div class="header-inner wide">
+        <a class="brand" href="#top">
+          <img src="logo.svg" alt="Tatkal Pro logo" />
           <span>Tatkal Pro</span>
         </a>
-        <nav class="nav-links" aria-label="Legal navigation">
-          <a class="active" href="index.html">Overview</a>
-          <a href="privacy.html">Privacy Policy</a>
-          <a href="terms.html">Terms &amp; Conditions</a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <button
+            id="mobile-menu-btn"
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="primary-menu"
+          >
+            <span class="menu-toggle-icon" aria-hidden="true"></span>
+            <span class="sr-only">Toggle navigation menu</span>
+          </button>
+
+          <ul id="primary-menu" class="nav-list">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-to-use">How to Use</a></li>
+            <li><a href="#faqs">FAQs</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="terms.html">Terms</a></li>
+            <li class="nav-cta-item">
+              <a
+                class="btn btn-primary btn-sm"
+                href="https://chromewebstore.google.com/detail/tatkal-pro/nomcjfpalheibjajlgmjbmcdnjdbdklj"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Add to Chrome
+              </a>
+            </li>
+          </ul>
         </nav>
       </div>
     </header>
 
-    <main>
-      <article class="card">
-        <h1>Tatkal Pro — Legal &amp; Privacy</h1>
-        <p class="meta">Version 1.1.0 &bull; Publisher: Tatkal Pro Team &bull; Last Updated: December 30, 2026</p>
+    <main id="top" class="landing-main">
+      <!-- Hero Section -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-content">
+          <p class="hero-badge">Free Chrome Extension &bull; v1.1.0 &bull; Old &amp; Beta IRCTC</p>
+          <h1 id="hero-heading">Prepare faster for Tatkal bookings with encrypted autofill</h1>
+          <p class="hero-subtitle">
+            Save journey profiles and passenger groups in advance, track live Indian Standard Time (IST)
+            opening reminders, and fill forms seamlessly on both standard (<code>/nget/</code>) and beta
+            (<code>/eticket/</code>) IRCTC websites.
+          </p>
 
-        <p>
-          Tatkal Pro is a local-first Chrome extension that stores encrypted journey profiles,
-          tracks IST Tatkal booking opening countdowns, and assists with filling booking forms on supported
-          IRCTC legacy (<code>/nget/</code>) and beta (<code>/eticket/</code>) web pages.
-        </p>
+          <div class="hero-actions">
+            <a
+              class="btn btn-primary btn-lg"
+              href="https://chromewebstore.google.com/detail/tatkal-pro/nomcjfpalheibjajlgmjbmcdnjdbdklj"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Add to Chrome &mdash; It&rsquo;s Free
+            </a>
+            <a class="btn btn-outline btn-lg" href="#how-to-use">See How It Works</a>
+          </div>
 
-        <div class="callout">
-          Profiles, passenger records, and optional login credentials are stored locally in your browser
-          with <strong>AES-GCM-256</strong> encryption. Tatkal Pro operates no developer servers, no
-          analytics, and no tracking. When you initiate autofill, relevant information is entered into
-          IRCTC's forms and transmitted to IRCTC when submitted manually or via configured automatic actions.
+          <ul class="trust-list" aria-label="Key highlights">
+            <li>AES-GCM-256 local encryption</li>
+            <li>No developer servers or tracking</li>
+            <li>CAPTCHA, OTP &amp; payment stay manual</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section id="features" class="section" aria-labelledby="features-heading">
+        <div class="section-head">
+          <h2 id="features-heading" class="section-title">Everything ready before the window opens</h2>
+          <p class="section-desc">
+            Built for speed, clarity, and privacy &mdash; accessible as a compact popup or docked Chrome Side Panel.
+          </p>
         </div>
 
-        <div class="link-grid">
-          <a class="link-card" href="privacy.html">
-            <strong>Privacy Policy</strong>
-            <span>Data handling table, automation disclosures, Chrome permissions, Limited Use notice, and deletion controls.</span>
-          </a>
-          <a class="link-card" href="terms.html">
-            <strong>Terms &amp; Conditions</strong>
-            <span>Service description, no-affiliation notice, user responsibilities, security boundaries, and limitation of liability.</span>
-          </a>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">&#x1F50D;</span>
+            <h3>Offline Station Search</h3>
+            <p>
+              Search Indian Railways stations instantly by name, station code, or alternate spelling for
+              From, To, and optional boarding stations.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">&#x1F465;</span>
+            <h3>Profiles &amp; Passenger Groups</h3>
+            <p>
+              Save routes, travel dates, preferred trains, class, quota, and reusable passenger groups with
+              per-trip berth and meal preferences.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">&#x26A1;</span>
+            <h3>Dual-Site IRCTC Autofill</h3>
+            <p>
+              Works on both the old IRCTC website (<code>/nget/</code>) and the new beta site
+              (<code>/eticket/</code>), with Pause, Resume, and Stop anytime.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">&#x23F1;</span>
+            <h3>IST Countdown &amp; Alerts</h3>
+            <p>
+              Live Indian Standard Time timer with desktop reminders before AC (10:00 AM) and Non-AC
+              (11:00 AM) Tatkal booking windows open.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">&#x1F512;</span>
+            <h3>Encrypted Local Storage</h3>
+            <p>
+              Data stays in Chrome on your device with AES-GCM-256 encryption, optional Master Passphrase,
+              auto-lock, and encrypted portable backups.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">&#x1F6E1;</span>
+            <h3>Manual Security Controls</h3>
+            <p>
+              Tatkal Pro never reads, stores, or bypasses CAPTCHA, OTP, Aadhaar verification, or final
+              payment authorization &mdash; you stay in control.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Dynamic Interactive How to Use Section -->
+      <section id="how-to-use" class="section" aria-labelledby="how-heading">
+        <div class="section-head">
+          <h2 id="how-heading" class="section-title">How to Use Tatkal Pro</h2>
+          <p class="section-desc">
+            Click any step below (or use Previous / Next) to walk through the complete setup and booking flow.
+          </p>
         </div>
 
-        <h2>Contact &amp; Support</h2>
+        <div class="stepper-shell">
+          <div class="stepper-progress-track" aria-hidden="true">
+            <div id="stepper-progress-bar" class="stepper-progress-bar"></div>
+          </div>
+
+          <div class="stepper-layout">
+            <ol class="step-tabs" role="tablist" aria-label="How to use steps">
+              <li>
+                <button
+                  type="button"
+                  class="step-tab is-active"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="step-panel"
+                  data-step="0"
+                >
+                  <span class="step-num">1</span>
+                  <span class="step-label">Install &amp; Open</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="step-tab"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="step-panel"
+                  data-step="1"
+                >
+                  <span class="step-num">2</span>
+                  <span class="step-label">Create Profile</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="step-tab"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="step-panel"
+                  data-step="2"
+                >
+                  <span class="step-num">3</span>
+                  <span class="step-label">Add Passengers</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="step-tab"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="step-panel"
+                  data-step="3"
+                >
+                  <span class="step-num">4</span>
+                  <span class="step-label">Timer &amp; Log In</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="step-tab"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="step-panel"
+                  data-step="4"
+                >
+                  <span class="step-num">5</span>
+                  <span class="step-label">Start Autofill</span>
+                </button>
+              </li>
+            </ol>
+
+            <div id="step-panel" class="step-panel" role="tabpanel" aria-live="polite">
+              <div class="step-panel-top">
+                <span id="step-counter" class="step-counter">Step 1 of 5</span>
+                <span id="step-badge" class="step-badge">Setup</span>
+              </div>
+              <h3 id="step-title">Install Tatkal Pro from the Chrome Web Store</h3>
+              <p id="step-description">
+                Click &ldquo;Add to Chrome&rdquo; to install Tatkal Pro for free. Open it from the Chrome
+                toolbar popup, or click the Sidebar icon in the top-right header to dock it as a Side Panel.
+              </p>
+
+              <div id="step-visual" class="step-visual">
+                <div class="mini-ui-row">
+                  <span class="mini-pill mini-pill-primary">Popup Mode (400&times;600)</span>
+                  <span class="mini-pill">Side Panel Mode</span>
+                </div>
+                <p id="step-tip" class="step-tip">
+                  Tip: Pin Tatkal Pro to your toolbar or set your Default Opening Mode in Settings.
+                </p>
+              </div>
+
+              <div class="stepper-controls">
+                <button id="step-prev" type="button" class="btn btn-outline btn-sm" disabled>
+                  &larr; Previous
+                </button>
+                <button
+                  id="step-autoplay"
+                  type="button"
+                  class="btn btn-ghost btn-sm"
+                  aria-pressed="false"
+                >
+                  Auto-play
+                </button>
+                <button id="step-next" type="button" class="btn btn-primary btn-sm">
+                  Next &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQs Section -->
+      <section id="faqs" class="section accordion" aria-labelledby="faq-heading">
+        <div class="section-head faq-head">
+          <div>
+            <h2 id="faq-heading" class="section-title">Frequently Asked Questions</h2>
+            <p class="section-desc">Quick answers about compatibility, privacy, backups, and manual controls.</p>
+          </div>
+          <button
+            id="faq-toggle-all"
+            type="button"
+            class="btn btn-outline btn-sm"
+            aria-expanded="false"
+          >
+            Expand all
+          </button>
+        </div>
+
+        <details>
+          <summary>Is Tatkal Pro free to use?</summary>
+          <div class="faq-answer">
+            <p>Yes, Tatkal Pro is free to download and use on Google Chrome.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Does Tatkal Pro work on both the old and new IRCTC websites?</summary>
+          <div class="faq-answer">
+            <p>
+              Yes. It supports both the standard IRCTC website (<code>irctc.co.in/nget/</code>) and the
+              new beta website (<code>irctc.co.in/eticket/</code>).
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Does Tatkal Pro bypass CAPTCHA, OTP or payment?</summary>
+          <div class="faq-answer">
+            <p>
+              No. CAPTCHA, OTP, Aadhaar verification and final payment authorization are always completed
+              manually by you.
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Where is Tatkal Pro personal and passenger data stored?</summary>
+          <div class="faq-answer">
+            <p>
+              All profiles, passenger details and optional login credentials are stored locally in Chrome
+              on your device using AES-GCM-256 encryption. Nothing is sent to developer servers. When you
+              run autofill, selected details are entered into IRCTC forms and transmitted to IRCTC when
+              submitted.
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Can you move your Tatkal Pro profiles to another device?</summary>
+          <div class="faq-answer">
+            <p>
+              Yes. Go to <strong>Settings &rarr; Backup and Restore</strong> to export a
+              passphrase-encrypted file and import it on another browser. Optional saved IRCTC login
+              credentials are excluded from backups for security.
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Does Tatkal Pro guarantee a confirmed Tatkal ticket?</summary>
+          <div class="faq-answer">
+            <p>
+              No. Seat availability and ticket confirmation depend entirely on IRCTC and Indian Railways.
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>How do you switch between Popup and Side Panel mode?</summary>
+          <div class="faq-answer">
+            <p>
+              Click the Sidebar icon in the top-right header to open the Side Panel or change
+              <strong>Default Opening Mode</strong> in Settings.
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <!-- Legal & CTA Banner -->
+      <section class="cta-banner" aria-labelledby="cta-heading">
+        <h2 id="cta-heading">Ready to simplify your next train booking?</h2>
         <p>
-          Questions or feedback? Email <a href="mailto:tatkalpro.help@gmail.com">tatkalpro.help@gmail.com</a>.
+          Install Tatkal Pro from the Chrome Web Store, or review our transparent privacy and terms
+          documentation anytime.
         </p>
-      </article>
+        <div class="hero-actions">
+          <a
+            class="btn btn-primary btn-lg"
+            href="https://chromewebstore.google.com/detail/tatkal-pro/nomcjfpalheibjajlgmjbmcdnjdbdklj"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Install from Chrome Web Store
+          </a>
+          <a class="btn btn-outline btn-lg" href="privacy.html">Privacy Policy</a>
+          <a class="btn btn-outline btn-lg" href="terms.html">Terms &amp; Conditions</a>
+        </div>
+      </section>
     </main>
 
-    <footer>
-      Tatkal Pro Team &bull; Independent utility — not affiliated with IRCTC or Indian Railways.
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#how-to-use">How to Use</a>
+        <a href="#faqs">FAQs</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="mailto:tatkalpro.help@gmail.com">tatkalpro.help@gmail.com</a>
+      </div>
+      <p>
+        Tatkal Pro Team &bull; v1.1.0 &bull; Independent utility &mdash; not affiliated with IRCTC or
+        Indian Railways.
+      </p>
     </footer>
   </body>
 </html>
