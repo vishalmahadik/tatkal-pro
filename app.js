@@ -297,14 +297,16 @@
   if (launchPopup && typeof launchPopup.showModal === 'function') {
     const openLaunchPopup = () => {
       if (!launchPopup.open) {
-        launchPopup.showModal();
+        window.requestAnimationFrame(() => {
+          launchPopup.showModal();
+        });
       }
     };
 
     if (document.readyState === 'complete') {
-      openLaunchPopup();
+      window.setTimeout(openLaunchPopup, 120);
     } else {
-      window.addEventListener('load', openLaunchPopup, { once: true });
+      window.addEventListener('load', () => window.setTimeout(openLaunchPopup, 120), { once: true });
     }
 
     if (launchClose) {
