@@ -415,7 +415,7 @@ footer:not(.tp-footer) {
 /* Hero Section */
 .tp-hero {
   position: relative;
-  padding: 58px 0 76px;
+  padding: 44px 0 64px;
   overflow: hidden;
   scroll-margin-top: 84px;
 }
@@ -519,7 +519,7 @@ footer:not(.tp-footer) {
 
 .tp-browser-mockup {
   width: 100%;
-  max-width: 390px;
+  max-width: 335px;
   background: #0f172a;
   border-radius: 18px;
   border: 1px solid rgba(15, 23, 42, 0.14);
