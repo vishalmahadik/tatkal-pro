@@ -1,8 +1,11 @@
 (function () {
   'use strict';
 
-  // 0. Clean URL: hide trailing index.html in the address bar
-  if (window.location.pathname.endsWith('/index.html')) {
+  // 0. Clean URL: hide trailing index.html in the address bar (http/https only)
+  if (
+    (window.location.protocol === 'https:' || window.location.protocol === 'http:') &&
+    window.location.pathname.endsWith('/index.html')
+  ) {
     const cleanPath =
       window.location.pathname.slice(0, -'index.html'.length) +
       window.location.search +
@@ -284,6 +287,33 @@
         }, 2000);
       } catch {
         window.location.href = 'mailto:' + email;
+      }
+    });
+  }
+  // 8. Launch Announcement Popup (shows on page open)
+  const launchPopup = document.getElementById('launch-popup');
+  const launchClose = document.getElementById('launch-popup-close');
+
+  if (launchPopup && typeof launchPopup.showModal === 'function') {
+    const openLaunchPopup = () => {
+      if (!launchPopup.open) {
+        launchPopup.showModal();
+      }
+    };
+
+    if (document.readyState === 'complete') {
+      openLaunchPopup();
+    } else {
+      window.addEventListener('load', openLaunchPopup, { once: true });
+    }
+
+    if (launchClose) {
+      launchClose.addEventListener('click', () => launchPopup.close());
+    }
+
+    launchPopup.addEventListener('click', (event) => {
+      if (event.target === launchPopup) {
+        launchPopup.close();
       }
     });
   }

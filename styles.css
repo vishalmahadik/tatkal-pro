@@ -1211,6 +1211,73 @@ footer:not(.tp-footer) {
   color: #64748b;
 }
 
+/* Launch Announcement Popup */
+.tp-launch-popup {
+  padding: 0;
+  border: 0;
+  border-radius: 26px;
+  background: transparent;
+  width: min(92vw, 490px);
+  max-width: 490px;
+  max-height: 92vh;
+  overflow: visible;
+  box-shadow: 0 32px 80px rgba(15, 23, 42, 0.45);
+}
+
+.tp-launch-popup::backdrop {
+  background: rgba(15, 23, 42, 0.68);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.tp-launch-card {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #ffffff;
+  line-height: 0;
+}
+
+.tp-launch-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.tp-launch-close-hotspot {
+  position: absolute;
+  top: 2.2%;
+  right: 2.2%;
+  width: 9.5%;
+  height: 9.5%;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.tp-launch-close-hotspot:hover {
+  background: rgba(15, 23, 42, 0.08);
+}
+
+.tp-launch-close-hotspot:focus-visible,
+.tp-launch-cta-hotspot:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.tp-launch-cta-hotspot {
+  position: absolute;
+  left: 16.5%;
+  right: 16.5%;
+  bottom: 5.5%;
+  height: 11.2%;
+  border-radius: 999px;
+  background: transparent;
+  display: block;
+}
+
 /* Lightbox */
 .tp-lightbox {
   max-width: min(92vw, 520px);
