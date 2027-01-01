@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  // 1. Mobile navigation toggle
+  // 1. Mobile navigation menu
   const menuBtn = document.getElementById('mobile-menu-btn');
   const primaryMenu = document.getElementById('primary-menu');
 
@@ -28,60 +28,76 @@
     });
   }
 
-  // 2. Dynamic "How to Use" Stepper
+  // 2. Sticky header elevation on scroll
+  const header = document.getElementById('site-header');
+  if (header) {
+    const syncHeader = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 12);
+    };
+    window.addEventListener('scroll', syncHeader, { passive: true });
+    syncHeader();
+  }
+
+  // 3. Interactive "How It Works" 5-Step Walkthrough
   const steps = [
     {
-      badge: 'Setup',
-      title: 'Install Tatkal Pro from the Chrome Web Store',
+      tag: 'Step 01 of 05',
+      title: 'Install & Open',
       description:
-        'Click "Add to Chrome" to install Tatkal Pro for free. Open it from the Chrome toolbar popup, or click the Sidebar icon in the top-right header to dock it as a Side Panel.',
-      pills: ['Popup Mode (400×600)', 'Side Panel Mode', 'Free on Chrome'],
-      tip: 'Tip: Pin Tatkal Pro to your toolbar or choose Default Opening Mode in Settings.',
+        'Install Tatkal Pro free from the Chrome Web Store. Open it anytime from your toolbar popup or switch to the docked Chrome Side Panel.',
+      note: 'Tip: Pin the extension icon to your toolbar for instant one-click access.',
+      image: 'assets/step-1-popup.png',
+      alt: 'Tatkal Pro extension popup showing IST timer and profile summary',
     },
     {
-      badge: 'Profile',
-      title: 'Create a Journey Profile',
+      tag: 'Step 02 of 05',
+      title: 'Create Profile',
       description:
-        'Go to the Profiles tab and enter your From and To stations using fast offline search (by name, code, or alternate spelling), travel date, preferred train number, class, quota, and optional boarding station.',
-      pills: ['Offline Station Search', 'Class & Quota', 'Boarding Override'],
-      tip: 'Tip: Save multiple backup train numbers so your route stays ready during peak hours.',
+        'Save your route with offline station search, travel date, preferred train number, travel class, quota, and optional boarding station override.',
+      note: 'Tip: Duplicate existing profiles or add backup train numbers for peak hours.',
+      image: 'assets/step-2-profile.png',
+      alt: 'Tatkal Pro saved journey profile showing Mumbai to Pune Express with encrypted local badge',
     },
     {
-      badge: 'Passengers',
-      title: 'Add Passengers or Reuse a Saved Group',
+      tag: 'Step 03 of 05',
+      title: 'Add Passengers',
       description:
-        'Add travellers with name, age or date of birth, gender, berth, and meal preferences. Group frequent co-travellers into reusable lists (like Family or Friends) for instant selection.',
-      pills: ['Master Passenger Library', 'Reusable Groups', 'Berth & Meal Prefs'],
-      tip: 'Tip: Journey-specific berth or meal overrides never alter your saved master passenger record.',
+        'Build a reusable Passenger Library and group frequent travellers together so you never retype names, ages, genders, or berth preferences.',
+      note: 'Tip: Journey-specific overrides never modify your master passenger record.',
+      image: 'assets/step-3-passengers.png',
+      alt: 'Tatkal Pro Passenger Library and Groups panel inside the Profiles tab',
     },
     {
-      badge: 'Timing',
-      title: 'Watch the IST Countdown & Open IRCTC',
+      tag: 'Step 04 of 05',
+      title: 'Timer & Login',
       description:
-        'Check the live Indian Standard Time (IST) timer on the Home tab and enable reminders before AC (10:00 AM) or Non-AC (11:00 AM) Tatkal opens. Open IRCTC (/nget/ or /eticket/) and log in.',
-      pills: ['AC: 10:00 AM IST', 'Non-AC: 11:00 AM IST', 'Legacy + Beta Sites'],
-      tip: 'Tip: Optional encrypted login autofill is available in Settings; CAPTCHA and OTP stay manual.',
+        'Track live Indian Standard Time (IST) countdowns for AC (10:00 AM) and Non-AC (11:00 AM) Tatkal windows, open IRCTC, and sign in.',
+      note: 'Tip: Optional encrypted login autofill is in Settings; CAPTCHA and OTP remain manual.',
+      image: 'assets/step-4-timer.png',
+      alt: 'Tatkal Pro IST Window Timer displaying live AC and Non-AC countdowns',
     },
     {
-      badge: 'Booking',
-      title: 'Start Autofill & Complete Verification',
+      tag: 'Step 05 of 05',
+      title: 'Start Autofill',
       description:
-        'Select your profile on the Home tab, optionally tick Auto-click Pay & Book if you want the payment button clicked once after provider selection, and click Start Autofill. Pause, Resume, or Stop anytime.',
-      pills: ['Pause / Resume / Stop', 'Optional Auto Pay & Book', 'Manual CAPTCHA / OTP'],
-      tip: 'Tip: Always double-check final details and complete payment authorization manually.',
+        'Select your active profile, optionally tick Auto-click Pay & Book, and click Start Autofill. Pause, Resume, or Stop anytime while keeping verification manual.',
+      note: 'Tip: Always double-check final details and authorize payment directly.',
+      image: 'assets/step-5-autofill.png',
+      alt: 'Tatkal Pro Home screen ready to start autofill with active profile selected',
     },
   ];
 
-  const tabs = Array.from(document.querySelectorAll('.step-tab'));
-  const progressBar = document.getElementById('stepper-progress-bar');
-  const counterEl = document.getElementById('step-counter');
-  const badgeEl = document.getElementById('step-badge');
+  const tabs = Array.from(document.querySelectorAll('.tp-step-tab'));
+  const progressBar = document.getElementById('stepper-progress');
+  const tagEl = document.getElementById('step-tag');
   const titleEl = document.getElementById('step-title');
-  const descEl = document.getElementById('step-description');
-  const visualEl = document.getElementById('step-visual');
+  const descEl = document.getElementById('step-desc');
+  const noteEl = document.getElementById('step-note');
+  const imgEl = document.getElementById('step-img');
+  const shotBtn = document.getElementById('step-shot-btn');
   const prevBtn = document.getElementById('step-prev');
   const nextBtn = document.getElementById('step-next');
-  const autoPlayBtn = document.getElementById('step-autoplay');
+  const autoPlaySwitch = document.getElementById('step-autoplay');
 
   let currentStep = 0;
   let autoPlayTimer = null;
@@ -98,34 +114,31 @@
     });
 
     if (progressBar) {
-      const percent = ((currentStep + 1) / steps.length) * 100;
-      progressBar.style.setProperty('--step-progress', `${percent}%`);
+      progressBar.style.setProperty('--step-progress', `${((currentStep + 1) / steps.length) * 100}%`);
     }
-    if (counterEl) counterEl.textContent = `Step ${currentStep + 1} of ${steps.length}`;
-    if (badgeEl) badgeEl.textContent = step.badge;
+    if (tagEl) tagEl.textContent = step.tag;
     if (titleEl) titleEl.textContent = step.title;
     if (descEl) descEl.textContent = step.description;
+    if (noteEl) noteEl.textContent = step.note;
 
-    if (visualEl) {
-      const row = document.createElement('div');
-      row.className = 'mini-ui-row';
-      step.pills.forEach((label, pillIdx) => {
-        const pill = document.createElement('span');
-        pill.className = pillIdx === 0 ? 'mini-pill mini-pill-primary' : 'mini-pill';
-        pill.textContent = label;
-        row.appendChild(pill);
-      });
-
-      const tip = document.createElement('p');
-      tip.id = 'step-tip';
-      tip.className = 'step-tip';
-      tip.textContent = step.tip;
-
-      visualEl.replaceChildren(row, tip);
+    if (imgEl && shotBtn) {
+      imgEl.classList.add('is-swapping');
+      window.setTimeout(() => {
+        imgEl.setAttribute('src', step.image);
+        imgEl.setAttribute('alt', step.alt);
+        shotBtn.setAttribute('data-lightbox-src', step.image);
+        shotBtn.setAttribute('data-lightbox-alt', step.alt);
+        imgEl.classList.remove('is-swapping');
+      }, 120);
     }
 
     if (prevBtn) prevBtn.disabled = currentStep === 0;
-    if (nextBtn) nextBtn.textContent = currentStep === steps.length - 1 ? 'Start Over ↺' : 'Next →';
+    if (nextBtn) {
+      const label = nextBtn.querySelector('span');
+      if (label) {
+        label.textContent = currentStep === steps.length - 1 ? 'Restart' : 'Next';
+      }
+    }
   }
 
   function stopAutoPlay() {
@@ -133,9 +146,8 @@
       window.clearInterval(autoPlayTimer);
       autoPlayTimer = null;
     }
-    if (autoPlayBtn) {
-      autoPlayBtn.setAttribute('aria-pressed', 'false');
-      autoPlayBtn.textContent = 'Auto-play';
+    if (autoPlaySwitch) {
+      autoPlaySwitch.setAttribute('aria-checked', 'false');
     }
   }
 
@@ -157,53 +169,97 @@
   if (nextBtn) {
     nextBtn.addEventListener('click', () => {
       stopAutoPlay();
-      if (currentStep === steps.length - 1) {
-        renderStep(0);
-      } else {
-        renderStep(currentStep + 1);
-      }
+      renderStep(currentStep === steps.length - 1 ? 0 : currentStep + 1);
     });
   }
 
-  if (autoPlayBtn) {
-    autoPlayBtn.addEventListener('click', () => {
+  if (autoPlaySwitch) {
+    autoPlaySwitch.addEventListener('click', () => {
       if (autoPlayTimer !== null) {
         stopAutoPlay();
         return;
       }
-      autoPlayBtn.setAttribute('aria-pressed', 'true');
-      autoPlayBtn.textContent = 'Pause tour';
+      autoPlaySwitch.setAttribute('aria-checked', 'true');
       autoPlayTimer = window.setInterval(() => {
         renderStep(currentStep === steps.length - 1 ? 0 : currentStep + 1);
       }, 4000);
     });
   }
 
-  renderStep(0);
+  // 4. Screenshot Lightbox Dialog
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const lightboxClose = document.getElementById('lightbox-close');
 
-  // 3. FAQ Expand / Collapse All toggle
-  const faqSection = document.getElementById('faqs');
+  if (lightbox && lightboxImg && typeof lightbox.showModal === 'function') {
+    document.querySelectorAll('[data-lightbox-src]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        stopAutoPlay();
+        const src = trigger.getAttribute('data-lightbox-src') || '';
+        const alt = trigger.getAttribute('data-lightbox-alt') || 'Extension screenshot';
+        lightboxImg.setAttribute('src', src);
+        lightboxImg.setAttribute('alt', alt);
+        if (lightboxCaption) lightboxCaption.textContent = alt;
+        lightbox.showModal();
+      });
+    });
+
+    if (lightboxClose) {
+      lightboxClose.addEventListener('click', () => lightbox.close());
+    }
+
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) {
+        lightbox.close();
+      }
+    });
+  }
+
+  // 5. FAQ Expand All / Collapse All
+  const faqList = document.getElementById('faq-list');
   const faqToggleAll = document.getElementById('faq-toggle-all');
 
-  if (faqSection && faqToggleAll) {
-    const items = Array.from(faqSection.querySelectorAll('details'));
+  if (faqList && faqToggleAll) {
+    const items = Array.from(faqList.querySelectorAll('details'));
 
-    const syncToggleLabel = () => {
-      const allOpen = items.length > 0 && items.every((item) => item.open);
+    const syncLabel = () => {
+      const allOpen = items.length > 0 && items.every((el) => el.open);
       faqToggleAll.setAttribute('aria-expanded', String(allOpen));
-      faqToggleAll.textContent = allOpen ? 'Collapse all' : 'Expand all';
+      faqToggleAll.textContent = allOpen ? 'Collapse All' : 'Expand All';
     };
 
     faqToggleAll.addEventListener('click', () => {
-      const shouldOpen = faqToggleAll.getAttribute('aria-expanded') !== 'true';
-      items.forEach((item) => {
-        item.open = shouldOpen;
+      const open = faqToggleAll.getAttribute('aria-expanded') !== 'true';
+      items.forEach((el) => {
+        el.open = open;
       });
-      syncToggleLabel();
+      syncLabel();
     });
 
-    items.forEach((item) => {
-      item.addEventListener('toggle', syncToggleLabel);
-    });
+    items.forEach((el) => el.addEventListener('toggle', syncLabel));
+  }
+
+  // 6. Scroll Reveal Animations (respects prefers-reduced-motion)
+  const reveals = Array.from(document.querySelectorAll('.reveal'));
+  const prefersReduced =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (prefersReduced || !('IntersectionObserver' in window)) {
+    reveals.forEach((el) => el.classList.add('is-visible'));
+  } else {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    reveals.forEach((el) => observer.observe(el));
   }
 })();

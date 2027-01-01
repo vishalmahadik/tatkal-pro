@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vishalmahadik.github.io/tatkal-pro/sitemap.xml
