@@ -1,6 +1,15 @@
 (function () {
   'use strict';
 
+  // 0. Clean URL: hide trailing index.html in the address bar
+  if (window.location.pathname.endsWith('/index.html')) {
+    const cleanPath =
+      window.location.pathname.slice(0, -'index.html'.length) +
+      window.location.search +
+      window.location.hash;
+    window.history.replaceState(null, '', cleanPath);
+  }
+
   // 1. Mobile navigation menu
   const menuBtn = document.getElementById('mobile-menu-btn');
   const primaryMenu = document.getElementById('primary-menu');
